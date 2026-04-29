@@ -1,0 +1,29 @@
+{
+  "description": "Privacy-Preserving Computer Vision iApp — pneumonia detection on encrypted chest X-rays. Runs end-to-end inside an iExec TEE worker.",
+  "license": "MIT",
+  "author": "Predictable",
+  "social": {
+    "website": "https://predictable.ai",
+    "github": "https://github.com/predictable/iexec-cv-poc"
+  },
+  "logo": "logo.png",
+  "type": "DOCKER",
+  "multiaddr": "registry.hub.docker.com/predictable/iexec-cv-poc:0.1.0",
+  "checksum": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "mrenclave": {
+    "framework": "SCONE",
+    "version": "v5.7.0",
+    "entrypoint": "python -m src.iapp",
+    "heapSize": 1073741824,
+    "fingerprint": "<filled in by sconectl after attested build>"
+  },
+  "buyConf": {
+    "params": {
+      "iexec_args": "{\"threshold\": 0.5}",
+      "iexec_developer_logger": false
+    },
+    "tag": "0x0000000000000000000000000000000000000000000000000000000000000003",
+    "trust": 0,
+    "category": 0
+  }
+}

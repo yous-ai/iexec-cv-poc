@@ -1,0 +1,12 @@
+# Core deps — required for the simulation to run.
+numpy>=1.24.0
+pillow>=10.0.0
+cryptography>=41.0.0
+
+# CV backend — required for the real (PyTorch) model. Optional in CI.
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Dev / test.
+pytest>=7.4.0
+matplotlib>=3.7.0

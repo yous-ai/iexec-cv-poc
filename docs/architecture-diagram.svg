@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="-apple-system, 'Segoe UI', Inter, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-yellow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b45309"/>
+    </marker>
+    <linearGradient id="enclaveGrad" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Title -->
+  <text x="600" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">
+    Privacy-Preserving Computer Vision on iExec
+  </text>
+  <text x="600" y="62" text-anchor="middle" font-size="13" fill="#475569">
+    Encrypted X-ray → TEE-attested inference → signed result. Worker host never sees a pixel.
+  </text>
+
+  <!-- Trust boundary box around enclave -->
+  <rect x="430" y="320" width="340" height="240" rx="14" fill="url(#enclaveGrad)" stroke="#b45309" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <text x="600" y="345" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">TRUST BOUNDARY — TEE ENCLAVE</text>
+
+  <!-- 1. Data owner -->
+  <g>
+    <rect x="40" y="120" width="200" height="110" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="140" y="148" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">1. Hospital</text>
+    <text x="140" y="168" text-anchor="middle" font-size="11" fill="#475569">(data owner)</text>
+    <text x="140" y="194" text-anchor="middle" font-size="11" fill="#1e293b">DataProtector.protect()</text>
+    <text x="140" y="210" text-anchor="middle" font-size="10" fill="#64748b">AES-256-GCM, fresh key</text>
+  </g>
+
+  <!-- 2. IPFS -->
+  <g>
+    <rect x="295" y="120" width="180" height="110" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="385" y="148" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">2. IPFS</text>
+    <text x="385" y="168" text-anchor="middle" font-size="11" fill="#475569">(public storage)</text>
+    <text x="385" y="194" text-anchor="middle" font-size="11" fill="#1e293b">ciphertext only</text>
+    <text x="385" y="210" text-anchor="middle" font-size="10" fill="#64748b">CID = Qm...</text>
+  </g>
+
+  <!-- 3. iExec chain -->
+  <g>
+    <rect x="525" y="120" width="200" height="110" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="625" y="148" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">3. iExec chain</text>
+    <text x="625" y="168" text-anchor="middle" font-size="11" fill="#475569">(marketplace)</text>
+    <text x="625" y="194" text-anchor="middle" font-size="11" fill="#1e293b">dataset + app + request</text>
+    <text x="625" y="210" text-anchor="middle" font-size="10" fill="#64748b">orders matched on-chain</text>
+  </g>
+
+  <!-- 4. SMS -->
+  <g>
+    <rect x="780" y="120" width="200" height="110" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="880" y="148" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">4. iExec SMS</text>
+    <text x="880" y="168" text-anchor="middle" font-size="11" fill="#475569">(secret manager)</text>
+    <text x="880" y="194" text-anchor="middle" font-size="11" fill="#1e293b">sealed dataset key</text>
+    <text x="880" y="210" text-anchor="middle" font-size="10" fill="#64748b">verifies attestation</text>
+  </g>
+
+  <!-- 5. Worker host -->
+  <g>
+    <rect x="80" y="380" width="280" height="170" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+    <text x="220" y="408" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">5. iExec worker host</text>
+    <text x="220" y="426" text-anchor="middle" font-size="11" fill="#475569">untrusted — sees only ciphertext</text>
+    <rect x="110" y="450" width="220" height="80" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="220" y="476" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Docker runtime</text>
+    <text x="220" y="496" text-anchor="middle" font-size="10" fill="#64748b">pulls iApp image</text>
+    <text x="220" y="514" text-anchor="middle" font-size="10" fill="#64748b">spawns enclave</text>
+  </g>
+
+  <!-- 6. Enclave (inside trust boundary) -->
+  <g>
+    <rect x="455" y="370" width="290" height="170" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+    <text x="600" y="396" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">6. SGX / TDX enclave</text>
+    <text x="600" y="414" text-anchor="middle" font-size="11" fill="#92400e">cleartext lives ONLY here</text>
+    <line x1="475" y1="430" x2="725" y2="430" stroke="#fbbf24" stroke-width="1"/>
+    <text x="600" y="452" text-anchor="middle" font-size="11" fill="#1e293b">decrypt(ciphertext, key)</text>
+    <text x="600" y="472" text-anchor="middle" font-size="11" fill="#1e293b">→ tensor → CNN forward</text>
+    <text x="600" y="492" text-anchor="middle" font-size="11" fill="#1e293b">→ softmax → result</text>
+    <text x="600" y="520" text-anchor="middle" font-size="10" fill="#64748b">memory encrypted at MMU</text>
+  </g>
+
+  <!-- 7. Requester -->
+  <g>
+    <rect x="850" y="380" width="260" height="170" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="980" y="408" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">7. Insurance / clinician</text>
+    <text x="980" y="426" text-anchor="middle" font-size="11" fill="#475569">(requester)</text>
+    <text x="980" y="456" text-anchor="middle" font-size="11" fill="#1e293b">decrypts result locally</text>
+    <text x="980" y="476" text-anchor="middle" font-size="11" fill="#1e293b">{ prediction, confidence }</text>
+    <text x="980" y="500" text-anchor="middle" font-size="10" fill="#64748b">never sees the X-ray itself</text>
+  </g>
+
+  <!-- ARROWS -->
+  <!-- Hospital -> IPFS -->
+  <path d="M 240 175 L 290 175" stroke="#334155" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+  <text x="265" y="167" text-anchor="middle" font-size="9" fill="#334155">ciphertext</text>
+
+  <!-- Hospital -> chain -->
+  <path d="M 240 200 Q 380 270 525 200" stroke="#334155" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+  <text x="380" y="252" text-anchor="middle" font-size="9" fill="#334155">register dataset NFT + sign order</text>
+
+  <!-- Hospital -> SMS (sealed key) -->
+  <path d="M 240 145 Q 500 70 780 145" stroke="#b45309" stroke-width="1.8" fill="none" stroke-dasharray="5 4" marker-end="url(#arrow-yellow)"/>
+  <text x="500" y="58" text-anchor="middle" font-size="9" fill="#b45309" font-weight="600">key sealed for MRENCLAVE</text>
+
+  <!-- IPFS -> worker -->
+  <path d="M 360 230 Q 290 320 220 380" stroke="#334155" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+  <text x="240" y="320" text-anchor="middle" font-size="9" fill="#334155">pull ciphertext</text>
+
+  <!-- chain -> worker (deal scheduling) -->
+  <path d="M 600 230 Q 500 290 360 380" stroke="#334155" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+  <text x="445" y="305" text-anchor="middle" font-size="9" fill="#334155">deal scheduled</text>
+
+  <!-- enclave -> SMS (attestation) -->
+  <path d="M 700 370 Q 800 290 880 230" stroke="#b45309" stroke-width="1.8" fill="none" marker-end="url(#arrow-yellow)"/>
+  <text x="820" y="305" text-anchor="middle" font-size="9" fill="#b45309" font-weight="600">attestation quote</text>
+
+  <!-- SMS -> enclave (key release) -->
+  <path d="M 850 230 Q 760 310 670 370" stroke="#b45309" stroke-width="1.8" fill="none" marker-end="url(#arrow-yellow)"/>
+  <text x="700" y="270" text-anchor="middle" font-size="9" fill="#b45309" font-weight="600">unseal key</text>
+
+  <!-- worker host -> enclave (ciphertext mount) -->
+  <path d="M 360 460 L 455 460" stroke="#334155" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+  <text x="408" y="452" text-anchor="middle" font-size="9" fill="#334155">mount ct</text>
+
+  <!-- enclave -> requester (encrypted result) -->
+  <path d="M 745 460 L 850 460" stroke="#334155" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+  <text x="797" y="452" text-anchor="middle" font-size="9" fill="#334155">enc(result)</text>
+
+  <!-- Legend -->
+  <g transform="translate(80, 620)">
+    <rect width="1040" height="110" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="20" y="28" font-size="13" font-weight="700" fill="#0f172a">Legend</text>
+
+    <line x1="20" y1="50" x2="60" y2="50" stroke="#334155" stroke-width="2"/>
+    <text x="68" y="54" font-size="11" fill="#1e293b">data path (everyone can see)</text>
+
+    <line x1="280" y1="50" x2="320" y2="50" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="328" y="54" font-size="11" fill="#1e293b">cryptographic / TEE-bound channel</text>
+
+    <rect x="600" y="42" width="22" height="16" fill="url(#enclaveGrad)" stroke="#b45309" stroke-dasharray="3 2"/>
+    <text x="630" y="54" font-size="11" fill="#1e293b">trust boundary — only place cleartext exists outside the hospital</text>
+
+    <text x="20" y="84" font-size="11" fill="#475569">Mocked in this POC: Intel SGX attestation (HMAC), IPFS (local files), on-chain marketplace (JSON registry).</text>
+    <text x="20" y="100" font-size="11" fill="#475569">Real in this POC: AES-256-GCM, iApp I/O contract, dockerfile, model architecture, threat model.</text>
+  </g>
+</svg>
